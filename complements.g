@@ -1,9 +1,17 @@
 # Run in a fresh directory with GAP -A -q -r -b --quitonbreak ../complements.g
-if LoadPackage("smallgrp")=fail or LoadPackage("perfgrp")=fail then
-    Error("SmallGrp and PerfGrp are required");
+# Some GAP installations keep the perfect-group library in their grp directory
+# instead of the package PerfGrp. The first output line records which was used.
+if LoadPackage("smallgrp")=fail then Error("SmallGrp is required"); fi;
+if LoadPackage("perfgrp")=fail then
+    if not IsBoundGlobal("NumberPerfectGroups") then
+        Error("PerfGrp or the core library of perfect groups is required");
+    fi;
+    perfsource2016:="core library (grp/perf*.grp)";
+else
+    perfsource2016:=PackageInfo("perfgrp")[1].Version;
 fi;
 Print("GAP ",GAPInfo.Version," SmallGrp ",PackageInfo("smallgrp")[1].Version,
-      " PerfGrp ",PackageInfo("perfgrp")[1].Version,"\n");
+      " PerfGrp ",perfsource2016,"\n");
 Print("SmallGroupsAvailable(2016) = ",SmallGroupsAvailable(2016),"\n");
 for size2016 in DivisorsInt(2016) do
     if size2016>1 then

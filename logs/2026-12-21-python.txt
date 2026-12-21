@@ -1,0 +1,28 @@
+2026-12-21 22:09 UTC
+Python 3.15.2
+Darwin arm64
+$ python3 -B verify.py
+Cyclic actions: dimensions 1 through 6 OK
+98 separating pairs, 763 matched
+3402 elements, 42 residues, (21, 28) distinct active rows 3 multiplicity 9
+3402 elements, 42 residues, (21, 28) distinct active rows 9 multiplicity 3
+98 separating pairs, 763 matched
+3402 elements, 42 residues, (21, 28) distinct active rows 3 multiplicity 63
+3402 elements, 42 residues, (21, 28) distinct active rows 9 multiplicity 21
+2058 Counter({1: 672, 99: 14}) Counter({1: 600, 15: 84, 99: 2})
+Census and all-power witnesses: {'entries': 16580, 'groups': 607, 'pairs': 14089, 'matches': 87, 'covered': 498, 'faces': 797}
+normal 586 nonnormal 23 square types 54 verified lifts 555
+representatives by complement [((36, 10), 1), ((36, 11), 3), ((36, 12), 2), ((36, 13), 1), ((36, 14), 2), ((288, 1029), 6), ((288, 1037), 6), ((288, 1038), 4), ((288, 1040), 4), ((288, 1041), 6), ((288, 1042), 6), ((288, 1043), 6), ((288, 1044), 3), ((288, 1045), 4)]
+PASS: finite calculations on explicit models and supplied GAP exports.
+python3 -B verify.py  21.29s user 0.63s system 77% cpu 28.104 total
+$ python3 -B describe.py --check
+4 files in docs/ agree
+$ python3 -B generate_permutations.py new.gz
+87 permutations written
+$ python3 -B check_permutations.py new.gz
+87 permutations commute with the powers 21 28 36 14 24 2
+$ python3 -B check_permutations.py
+87 permutations commute with the powers 21 28 36 14 24 2
+$ gzip -dc FILE | shasum -a 256   (new.gz, then permutations.txt.gz)
+fd25e2663da2b2b43a0a291b16a010edd62e8013befcfba1b3078da1baac0e45  -
+fd25e2663da2b2b43a0a291b16a010edd62e8013befcfba1b3078da1baac0e45  -

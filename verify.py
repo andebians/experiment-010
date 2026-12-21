@@ -1,4 +1,4 @@
-"""Read-only certXiv replay. Python 3.12 standard library, no network."""
+"""Read-only replay. Python 3.10 or later, standard library, no network."""
 import sys
 if not __debug__:
     raise RuntimeError("Run without -O")
@@ -51,6 +51,21 @@ def cyclic():
     print("Cyclic actions: dimensions 1 through 6 OK",flush=True)
 
 
+def coarse(g):
+    # The criterion used by export.g: order of a square and size of its fibre.
+    # Odd orders 1, 3, 7, 21 correspond to squaring cycles of length 1, 2, 3, 6.
+    order = {}
+    for x,(a,b,c) in enumerate(g.coords):
+        order[x] = (2 if a!=g.zero else 1)*(3 if b!=g.zero else 1)*(7 if c!=g.zero else 1)
+    square = g.power(2)
+    for x in set(square):
+        n,y = 1,square[x]
+        while y!=x:
+            n,y = n+1,square[y]
+        assert n=={1:1,3:2,7:3,21:6}[order[x]]
+    return tuple(sorted(Counter((order[x],k) for x,k in Counter(square).items()).items()))
+
+
 def census(folder):
     rng = Random(42)
     archive = {}
@@ -66,6 +81,7 @@ def census(folder):
         count,data = read(folder/f'order{n}.txt',n)
         square = buckets(data,lambda g:tuple(signature(g.power(2))))
         assert gaps[n]==[count,len(data),len(square)]
+        assert square==buckets(data,coarse)  # both comparison methods agree
         result.update(entries=count,groups=len(data),pairs=comb(len(data),2),matches=len(square))
         for g in data.values():
             tests = [check(g,index,rng) for index in [(0,1,2),(1,0,2),(2,0,1)]]

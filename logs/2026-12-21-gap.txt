@@ -1,0 +1,40 @@
+2026-12-21 22:10 UTC
+$ gap ... ../export.g > gap.log
+GAP 4.16.1 SmallGrp 1.7.0
+42 6 6 0
+84 15 9 0
+126 16 10 0
+168 57 13 0
+252 46 19 0
+294 23 17 3
+336 228 16 0
+378 60 24 6
+504 202 29 0
+588 66 30 5
+672 1280 20 0
+756 189 53 10
+882 68 35 6
+1008 954 40 0
+1134 254 44 18
+1176 279 45 8
+1344 11720 27 2
+1512 889 86 15
+1764 228 84 14
+$ gap ... ../complements.g > boundary.log
+#I  perfgrp package is not available. Check that the name is correct
+#I  and it is present in one of the GAP root directories (see '??RootPaths')
+GAP 4.16.1 SmallGrp 1.7.0 PerfGrp core library (grp/perf*.grp)
+SmallGroupsAvailable(2016) = false
+perfect 168 1 exponent 84
+perfect 336 1 exponent 168
+perfect 504 1 exponent 126
+$ gap ... ../affine.g
+$ python3 -B compare_tables.py fresh
+archived: GAP 4.16.1 SmallGrp 1.7.0 PerfGrp 1.0.0
+fresh:    GAP 4.16.1 SmallGrp 1.7.0 PerfGrp core library (grp/perf*.grp)
+23 files agree byte for byte, boundary.log agrees after its version line
+$ gap ... ../check_permutations.g   (regenerated permutations)
+87 distinct pairs verified directly in GAP at all 42 residues
+$ gap ... ../check_permutations.g   (archived permutations)
+87 distinct pairs verified directly in GAP at all 42 residues
+22:11:36 UTC

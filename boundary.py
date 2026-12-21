@@ -78,6 +78,7 @@ def main(directory):
     two = {}
     totals = Counter()
     edges = []
+    records = []  # (model, first model with the same squaring graph)
     for n in (288,36):
         for label,power in models(directory,n):
             assert set(power(42))=={power(0)[0]} and all(len(set(power(t)))>1 for t in (6,14,21))
@@ -87,6 +88,7 @@ def main(directory):
             hist = tuple(tuple(sorted(Counter(power(t)).values())) for t in (2,14))
             assert two.setdefault(hist,key)==key
             totals[n]+=1
+            records.append((label,reps[key][0] if key in reps else label))
             if key not in reps:
                 reps[key] = label,g,[power(t) for t in range(42)]
                 continue
@@ -101,3 +103,4 @@ def main(directory):
     print('normal',totals[288],'nonnormal',totals[36],'square types',len(reps),
           'verified lifts',len(edges))
     print('representatives by complement',sorted(Counter(label[:2] for label,_,_ in reps.values()).items()))
+    return records
